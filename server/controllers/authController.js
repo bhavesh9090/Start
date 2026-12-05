@@ -46,7 +46,7 @@ const registerUser = async (req, res) => {
     const formattedFatherName = formatName(father_name);
 
     // Verify OTP
-    if (!otp || !verifyOTP(mobile, otp)) {
+    if (!otp || !(await verifyOTP(mobile, otp))) {
       return res.status(400).json({ error: 'Invalid or expired OTP' });
     }
 
@@ -351,7 +351,7 @@ const forgotPassword = async (req, res) => {
 
     // If OTP and new password provided, reset password
     if (otp && new_password) {
-      if (!verifyOTP(mobile, otp)) {
+      if (!(await verifyOTP(mobile, otp))) {
         return res.status(400).json({ error: 'Invalid or expired OTP' });
       }
 

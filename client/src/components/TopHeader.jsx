@@ -1,18 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-
-const BUCKET_NAME = "assets";
-// Sanitize URL to remove trailing slash if exists
-const baseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
-const STORAGE_BASE = `${baseUrl}/storage/v1/object/public/${BUCKET_NAME}`;
+import headerBg from '../assets/BG.jpg';
+import emblem from '../assets/emblem.webp';
+import ukLogo from '../assets/logo.png';
+import diLogo from '../assets/di.png';
+import azadiLogo from '../assets/75.png';
 
 const TopHeader = () => {
-  const v = "v1";
-  const headerBg = `${STORAGE_BASE}/BG.jpg?${v}`;
-  const emblem = `${STORAGE_BASE}/emblem.webp?${v}`;
-  const ukLogo = `${STORAGE_BASE}/logo.png?${v}`;
-  const diLogo = `${STORAGE_BASE}/di.png?${v}`;
-  const azadiLogo = `${STORAGE_BASE}/75.png?${v}`;
   return (
     <div
       className="w-full border-b border-white/10 py-4 px-4 sm:px-6 lg:px-10 overflow-hidden relative bg-[#0a0a0a]"

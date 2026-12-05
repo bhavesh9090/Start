@@ -45,10 +45,8 @@ import NotificationManager from './components/NotificationManager';
 import ErrorBoundary from './components/ErrorBoundary';
 import UpdatePrompt from './components/UpdatePrompt';
 import TopHeader from './components/TopHeader';
-
-const BUCKET_NAME = "assets";
-const STORAGE_BASE = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}`;
-const logoUrl = `${STORAGE_BASE}/logo.png`;
+import logoImg from './assets/logo.png';
+import mountainsImg from './assets/hola.jpg';
 
 const ProtectedRoute = ({ children, adminOnly = false }) => {
   const { user, loading, isAdmin } = useAuth();
@@ -146,7 +144,7 @@ const SplashScreen = ({ finishLoading }) => {
         transition={{ duration: 4, ease: "easeOut" }}
         className="absolute inset-0 z-0 bg-center bg-cover"
         style={{
-          backgroundImage: `url('${STORAGE_BASE}/hola.jpg')`,
+          backgroundImage: `url('${mountainsImg}')`,
         }}
       />
       
@@ -201,7 +199,7 @@ const SplashScreen = ({ finishLoading }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.5, duration: 1 }}
-              src={logoUrl} 
+              src={logoImg}
               alt="Logo" 
               className="w-full h-full object-contain" 
             />

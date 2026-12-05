@@ -1,10 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../services/supabase';
-
-// Supabase logo for notifications
-const BUCKET_NAME = "assets";
-const logoUrl = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/logo.png`;
+import logoImg from '../assets/logo.png';
 
 /**
  * NotificationManager — Handles native push notifications for the PWA.
@@ -50,8 +47,8 @@ export default function NotificationManager() {
       navigator.serviceWorker.ready.then(registration => {
         registration.showNotification(title, {
           body,
-          icon: logoUrl,
-          badge: logoUrl,
+          icon: logoImg,
+          badge: logoImg,
           tag: tag || 'etaxpay-notification',
           vibrate: [100, 50, 100],
           renotify: true,
@@ -64,7 +61,7 @@ export default function NotificationManager() {
       // Fallback to regular Notification API
       new Notification(title, {
         body,
-        icon: logoUrl,
+        icon: logoImg,
         tag: tag || 'etaxpay-notification',
       });
     }
