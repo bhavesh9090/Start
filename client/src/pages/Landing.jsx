@@ -17,21 +17,28 @@ import { complaintAPI, authAPI, helpAPI } from '../services/api';
 import UttarakhandMap from '../components/UttarakhandMap';
 import ChatBot from '../components/ChatBot';
 import BannerSlider from '../components/BannerSlider';
-// Supabase Storage Configuration
-const BUCKET_NAME = "assets";
-const STORAGE_BASE = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}`;
+import sumitImg from '../assets/sumit.png';
+import manishImg from '../assets/manish.jpeg';
+import bhaveshImg from '../assets/bhavesh.jpeg';
+import deepakImg from '../assets/deepak.png';
+import lalitImg from '../assets/lalit.jpeg';
+import sahilImg from '../assets/sahil.jpeg';
+import rajaImg from '../assets/raja.jpeg';
+import gauravImg from '../assets/gaurav.jpeg';
+import logoImg from '../assets/logo.png';
+import mountainsImg from '../assets/hola.jpg';
 
 const ASSET_IMAGES = {
-  sumit: `${STORAGE_BASE}/sumit.png`,
-  manish: `${STORAGE_BASE}/manish.jpeg`,
-  bhavesh: `${STORAGE_BASE}/bhavesh.jpeg`,
-  deepak: `${STORAGE_BASE}/deepak.png`,
-  lalit: `${STORAGE_BASE}/lalit.jpeg`,
-  sahil: `${STORAGE_BASE}/sahil.jpeg`,
-  raja: `${STORAGE_BASE}/raja.jpeg`,
-  gaurav: `${STORAGE_BASE}/gaurav.jpeg`,
-  logo: `${STORAGE_BASE}/logo.png`,
-  mountains: `${STORAGE_BASE}/hola.jpg`
+  sumit: sumitImg,
+  manish: manishImg,
+  bhavesh: bhaveshImg,
+  deepak: deepakImg,
+  lalit: lalitImg,
+  sahil: sahilImg,
+  raja: rajaImg,
+  gaurav: gauravImg,
+  logo: logoImg,
+  mountains: mountainsImg
 };
 
 // Shared helper to render title with the last word highlighted
@@ -47,10 +54,6 @@ const renderTitle = (text, highlightClass = "text-highlight") => {
     </>
   );
 };
-import lalitImg from '../assets/lalit.jpeg';
-import sahilImg from '../assets/sahil.jpeg';
-import rajaImg from '../assets/raja.jpeg';
-import gauravImg from '../assets/gaurav.jpeg';
 import Loader from '../components/Loader';
 
 gsap.registerPlugin(ScrollTrigger);

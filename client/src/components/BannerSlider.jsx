@@ -1,22 +1,21 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiChevronLeft, FiChevronRight } from 'react-icons/fi';
-
-const BUCKET_NAME = "assets";
-// Sanitize URL to remove trailing slash if exists
-const baseUrl = import.meta.env.VITE_SUPABASE_URL?.replace(/\/$/, "");
-const STORAGE_BASE = `${baseUrl}/storage/v1/object/public/${BUCKET_NAME}`;
+import banner1 from '../assets/1.jpg';
+import banner2 from '../assets/2.jpg';
+import banner3 from '../assets/3.webp';
+import banner4 from '../assets/4.jpg';
+import banner5 from '../assets/5.jpg';
 
 const BannerSlider = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const v = "v1";
 
   const banners = [
-    { image: `${STORAGE_BASE}/1.jpg?${v}` },
-    { image: `${STORAGE_BASE}/2.jpg?${v}` },
-    { image: `${STORAGE_BASE}/3.webp?${v}` },
-    { image: `${STORAGE_BASE}/4.jpg?${v}` },
-    { image: `${STORAGE_BASE}/5.jpg?${v}` }
+    { image: banner1 },
+    { image: banner2 },
+    { image: banner3 },
+    { image: banner4 },
+    { image: banner5 }
   ];
 
   useEffect(() => {

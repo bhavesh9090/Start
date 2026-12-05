@@ -8,9 +8,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { noticeAPI } from '../services/api';
 import { supabase } from '../services/supabase';
-
-const BUCKET_NAME = "assets";
-const logoUrl = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/${BUCKET_NAME}/logo.png`;
+import logoImg from '../assets/logo.png';
 
 const Navbar = () => {
   const { t, i18n } = useTranslation();
@@ -237,7 +235,7 @@ const Navbar = () => {
             {/* Logo */}
             <Link to="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 sm:gap-4 group flex-shrink-0">
               <div className="w-8 h-8 sm:w-10 sm:h-10 bg-white rounded-xl sm:rounded-2xl flex items-center justify-center p-1 sm:p-1.5 shadow-sm border border-gray-100">
-                <img src={logoUrl} alt="Logo" className="w-full h-full object-contain" />
+                <img src={logoImg} alt="Logo" className="w-full h-full object-contain" />
               </div>
               <div className="flex flex-col leading-tight">
                 <span className="text-base sm:text-xl font-black text-[#1a202c] tracking-tight">
